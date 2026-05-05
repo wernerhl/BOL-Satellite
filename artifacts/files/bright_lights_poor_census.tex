@@ -1,0 +1,316 @@
+\documentclass[12pt]{article}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{\textbf{Bright Lights, Poor Census:\\Satellite Evidence on the Unmeasured Coca Economy in Bolivia}}
+\author{Werner Hernani-Limarino\thanks{wernerhl@gmail.com. The opinions expressed herein do not reflect those of any affiliated institution. All errors are the author's.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Census-based poverty maps systematically overstate deprivation in zones where the dominant economic activity is illegal. I combine three satellite proxies---VIIRS nighttime radiance, TROPOMI tropospheric NO$_2$, and building footprints---with Small Area Estimation poverty maps for 344 Bolivian municipalities to test this claim. Bolivia's Chapare region, the center of the country's coca-cocaine production chain, registers a 39\% poverty rate in census-based SAE estimates. The satellites tell a different story: Chapare municipalities are 28\% brighter and emit 18\% more NO$_2$ than non-coca municipalities at the same predicted poverty level. The Yungas---Bolivia's other coca zone, where cultivation is mostly legal---shows no excess. Seasonal decomposition of NO$_2$ identifies the mechanism: the wet-season premium, which captures year-round combustion absent agricultural burning, peaks at 47\% in 2023---the year Bolivia's cocaine HCl seizures hit their record---and collapses to 12\% during the 2025 dollar crisis, when precursor shortages disrupted lab operations. No prior paper combines atmospheric chemistry, optical luminosity, and structural building data to measure an illegal economy from space. The finding has direct implications for social protection targeting: proxy means tests built on census observables misallocate transfers in drug-producing regions because the census cannot see the dominant income source.
+
+\vspace{6pt}
+\noindent \textbf{JEL:} I32, O12, K42, Q56, C55\\
+\textbf{Keywords:} poverty measurement, nighttime lights, tropospheric NO$_2$, coca economy, small area estimation, Bolivia
+\end{abstract}
+
+\newpage
+
+%===================================================================
+\section{Introduction}
+%===================================================================
+
+Bolivia's Chapare region---six municipalities in the Tr\'{o}pico de Cochabamba, roughly 200,000 inhabitants---registers a 39\% poverty rate in the most recent census-based Small Area Estimation (SAE). The same region sits at the center of a cocaine production chain that generates an estimated \$400--750 million annually in domestic value, has quadrupled output in a decade, and in 2023 produced enough refined cocaine to account for roughly 8\% of global supply. Both facts are drawn from official or quasi-official sources. Neither institution that produces them---the INE on the poverty side, UNODC and FELCN on the production side---has attempted to reconcile the two.
+
+The reconciliation requires an instrument that measures economic activity independently of self-reported income, census housing indicators, and electricity meters---all of which are structurally blind to illegal production. Three satellite systems provide such instruments. VIIRS nighttime radiance captures residential and commercial electricity consumption at 500-meter resolution with monthly cadence. TROPOMI tropospheric NO$_2$ captures combustion-driven industrial activity at 3.5$\times$5.5 km resolution with daily revisit. Google Open Buildings captures the physical footprint of construction at individual-structure resolution. None depends on household cooperation. None can be lobbied.
+
+The empirical strategy treats the SAE poverty map as a prediction. I estimate the relationship between SAE-predicted poverty and satellite signals across 279 non-coca municipalities---the training set where the census plausibly captures the full economy. The fitted relationship defines what ``normal'' economic activity looks like at each poverty level. I then apply the fitted model to coca-zone municipalities. The residual---observed satellite signal minus predicted signal given the municipality's poverty rate---measures the unmeasured economy. The seasonal decomposition of NO$_2$ provides a second identification layer: wet-season (November--April) excess isolates year-round combustion from seasonal agricultural burning, fingerprinting cocaine processing specifically.
+
+Four findings emerge. First, Chapare municipalities are 28\% brighter than non-coca municipalities at the same SAE-predicted poverty level, with individual municipality residuals ranging from $+4$\% (Villa Tunari) to $+62$\% (Entre R\'{i}os). Second, Chapare emits 18\% more NO$_2$ than its poverty rate predicts; Chimor\'{e}, the municipality adjacent to the highest concentration of known laboratories in Carrasco National Park, shows a 39\% excess. Third, the Yungas---Bolivia's other coca zone, where cultivation is predominantly legal and traditional---sits on the fitted line for both proxies ($-6$\% nightlights, $-5$\% NO$_2$), ruling out coca cultivation per se as the source of the Chapare anomaly. Fourth, the wet-season NO$_2$ premium tracks the cocaine production cycle: it rises from 21\% in 2020 to 47\% in 2023---the year Bolivia's HCl seizures reached 21.3 tons---then collapses to 12\% in 2025 when Bolivia's dollar crisis disrupted imports of precursor chemicals.
+
+This paper contributes to three literatures. To the satellite-proxy literature initiated by Henderson, Storeygard, and Weil (2012) and extended by Donaldson and Storeygard (2016), Pinkovskiy and Sala-i-Martin (2016), and Martinez (2022), I add a production-side atmospheric proxy---tropospheric NO$_2$---that captures off-grid combustion invisible to nightlights, and apply the triangulation to an illegal economy rather than to national-accounts manipulation or survey-versus-accounts reconciliation. To the poverty-measurement literature built on Elbers, Lanjouw, and Lanjouw (2003) and critiqued by Tarozzi and Deaton (2009), I identify a structural failure mode of census-based SAE: the consumption-covariate projection that drives imputation is mechanically uninformative in economies where the dominant income source is hidden from every covariate the census observes. To the drug-economics literature anchored in Reuter's (2014) prohibition-rent framework and Mej\'{i}a and Restrepo's (2016) policy-cost analysis, I provide the first spatially disaggregated, atmospheric-chemistry-based estimate of a cocaine economy's production footprint, bypassing the seizure statistics and informant estimates that dominate existing measurement.
+
+The paper proceeds as follows. Section 2 describes Bolivia's coca economy and the contested poverty statistics that motivate the analysis. Section 3 describes the data. Section 4 presents the empirical strategy. Section 5 reports results. Section 6 discusses implications and limitations. Section 7 concludes.
+
+
+%===================================================================
+\section{Context: The Coca Economy and the Poverty Paradox}
+%===================================================================
+
+\subsection{Bolivia's position in the cocaine value chain}
+
+Bolivia is the world's third-largest coca cultivator after Colombia and Peru. UNODC's 2024 monitoring report records 34,000 hectares under coca cultivation, 57\% in the Yungas of La Paz and the remainder concentrated in the Tr\'{o}pico de Cochabamba (Chapare). The legal limit under Law 906 (2017) is 22,000 hectares; the 12,000-hectare excess is almost entirely diverted to cocaine production. Potential cocaine output ranges from 143 metric tons under conservative assumptions to 312 metric tons under US INCSR estimates.
+
+The structural change that motivates this paper is Bolivia's shift from a raw-material exporter to a domestic refiner. Through the mid-2010s, Chapare primarily produced coca leaf and coca paste (\textit{pasta base}), which was exported to Colombian and Brazilian networks for refinement into cocaine hydrochloride (HCl). Since approximately 2018, domestic HCl refining has expanded rapidly: cocaine HCl seizures grew from 5.8 tons in 2020 to 21.3 tons in 2023, exceeding paste seizures for the first time in 2022. FELCN reports destruction of ``mega-laboratories'' with HCl-refining capacity in the Chapare interior and along the Carrasco National Park perimeter. This shift moved Bolivia's value-chain position from stages 1--2 (leaf and paste, capturing roughly \$500--1,500 per eventual kilogram of cocaine) to stages 3--4 (refined HCl and regional wholesale, capturing \$2,000--8,000 per kilogram).
+
+At source prices of \$2,000--2,500 per kilogram and production of 200--300 metric tons, the domestic value of cocaine production alone is \$400--750 million, or roughly 1--1.7\% of Bolivia's \$45 billion GDP. Adding legal coca leaf (\$265 million), transport and logistics rents captured domestically, and laundered reinvestment, the coca-cocaine sector plausibly accounts for 2--4\% of GDP---comparable to hydrocarbons in the post-boom era. The farm-gate share is roughly 1\% of final retail value, consistent with Reuter's (2014) prohibition-rent framework: the 100$\times$--200$\times$ markup from Chapare to European retail is driven almost entirely by illegality, not by production cost.
+
+\subsection{The poverty paradox}
+
+Against this background, the Chapare's official poverty statistics are striking. The 2024 census-based SAE estimates---computed using distributional random forest (DRF) and BYM2 models calibrated to the Encuesta de Hogares---place Chapare municipal poverty rates between 37.8\% (Shinahota) and 40.6\% (Entre R\'{i}os), close to the national rural mean. NBI indicators from the 2012 census register high levels of housing-material deficiency, overcrowding, and inadequate sanitation.
+
+Andersen (2008) identified this pattern as a ``poverty in wealth'' paradox in the UNDP discussion paper \textit{La otra frontera}. Guzm\'{a}n Prudencio, Andersen, Zeballos, and Romec\'{i}n Duarte (2023) advanced the ``unfinished migration'' hypothesis: families maintain double residence between Chapare coca plots and Cochabamba city, appear poor in whichever location the census catches them, and display low electricity consumption in both addresses because neither is occupied full-time. The framework treats measured poverty as a genuine welfare deficit driven by migration friction.
+
+Three features of this framework limit its explanatory power in the present context. First, the welfare proxy---household-meter electricity consumption from ENDE---is structurally biased in the same direction as the census. Cocaine-processing infrastructure runs on diesel generators to avoid leaving signatures in regulated metering systems. Using a second instrument with the same systematic blindness to confirm the first does not resolve the discrepancy; it compounds it. Second, NBI indicators are stock measures of housing capital accumulated under earlier economic conditions, not current-income flows. A household earning \$10,000 annually in unreported coca income may rationally retain zinc roofing and an outhouse to avoid FELCN attention, property-tax exposure, or community envy, leaving NBI unchanged. The Feres and Mancero (2001) critique of NBI as a lagging indicator applies with special force in contexts where concealment incentives suppress visible investment. Third, the unfinished-migration mechanism does not generate combustion. Tropospheric NO$_2$ excess in the wet season---when agricultural burning is absent---is evidence of industrial activity, not of residential migration patterns. Migration doesn't combust.
+
+\subsection{The 2024--2026 macroeconomic crisis}
+
+Bolivia's GDP contracted 1.58\% in 2025, the first full-year contraction in four decades. The IMF projects $-3.3$\% for 2026. Construction fell 13.6\%, hydrocarbons 10.5\%, and the parallel exchange rate reached 20 bolivianos per dollar---nearly three times the official rate---at the May 2025 peak. Inflation surged to 25\%. The crisis provides a natural experiment: if the satellite signals track the cocaine economy, they should respond to cocaine-specific shocks (dollar shortage disrupting precursor imports) rather than to domestic aggregate demand contraction. The 2025 collapse of the wet-season NO$_2$ premium from 47\% to 12\% is consistent with this prediction.
+
+
+%===================================================================
+\section{Data}
+%===================================================================
+
+The analysis uses a municipality-level panel covering 344 municipalities across 12 years (2014--2025) at monthly frequency, assembled from nine publicly available sources. All satellite data were extracted via Google Earth Engine with zonal statistics computed against a unified administrative boundary shapefile.
+
+\subsection{Satellite proxies}
+
+\textbf{VIIRS nighttime radiance.} Monthly cloud-free composites from the NOAA/VIIRS Day-Night Band (DNB), 2014--2025, at approximately 500-meter resolution. I extract mean and median radiance per municipality-month from the \texttt{NOAA/VIIRS/DNB/MONTHLY\_V1/VCMSLCFG} collection.
+
+\textbf{TROPOMI tropospheric NO$_2$.} Daily tropospheric column NO$_2$ density (mol/m$^2$) from Sentinel-5P, 2018--2025, at 3.5$\times$5.5 km nadir resolution. I filter by quality flag ($qa > 0.75$) to remove cloud-contaminated observations, then compute monthly municipal means from the \texttt{COPERNICUS/S5P/OFFL/L3\_NO2} collection. Observations are decomposed into wet season (November--April) and dry season (May--October).
+
+\textbf{Building footprints.} Google Open Buildings v3 provides individual building polygons with confidence scores. I retain structures with confidence $\geq 0.7$ and compute per-municipality counts, total footprint area, and mean building size.
+
+\subsection{SAE poverty estimates}
+
+Municipality-level poverty estimates for all 343 municipalities are produced using distributional random forest (DRF) and BYM2 spatial models, calibrated to the 2024 Census and the Encuesta de Hogares. The calibrated poverty rate $\hat{\theta}$ is the primary variable, with associated standard errors and precision classifications. The DRF and BYM2 estimates are highly correlated ($r > 0.99$); results are reported for the calibrated estimate and are robust to using either component.
+
+\subsection{Controls and auxiliary data}
+
+Geographic controls include SRTM 30-meter elevation and slope, CHIRPS daily precipitation aggregated to monthly municipal means, and ERA5 monthly temperature. Infrastructure controls include OpenStreetMap road density and distance to international borders (Argentina, Brazil, Chile, Paraguay, Peru). Population controls use WorldPop gridded estimates.
+
+\subsection{Zone classification}
+
+I classify municipalities into three groups. \textbf{Chapare} (6 municipalities): Villa Tunari, Shinahota, Chimor\'{e}, Puerto Villarroel, Entre R\'{i}os, and Colomi---the illicit coca and cocaine processing zone. \textbf{Yungas} (6 municipalities): Coroico, Chulumani, Irupana, La Asunta, Caranavi, and Palos Blancos---the predominantly legal, traditional coca zone. \textbf{Non-coca} (279--332 municipalities depending on variable coverage): all others, used as the training set for prediction models.
+
+The Yungas serves as an internal placebo: same crop, similar SAE-predicted poverty rates (mean $\hat{\theta} = 0.41$ vs.\ Chapare's 0.39), different legal status, and no industrial-scale cocaine processing.
+
+
+%===================================================================
+\section{Empirical Strategy}
+%===================================================================
+
+\subsection{The prediction approach}
+
+The SAE model predicts poverty from census observables---housing materials, education, formal employment, asset ownership. In municipalities where the census captures the full economy, these observables also predict satellite signals. In municipalities where it does not, the satellite prediction fails, and the residual measures the missing economy.
+
+For non-coca municipality $i$ observed in year $t$:
+\begin{equation}
+Y_i = \alpha + \beta\hat{\theta}_i + \gamma_1 \text{Elev}_i + \gamma_2 \text{Slope}_i + \varepsilon_i
+\label{eq:prediction}
+\end{equation}
+where $Y_i$ is $\log(\text{radiance} + 0.01)$ or NO$_2$ in $\mu$mol/m$^2$, $\hat{\theta}_i$ is the SAE-predicted poverty rate, and elevation and slope are geographic controls. The model is estimated on non-coca municipalities only.
+
+For coca municipality $j$, the residual is:
+\begin{equation}
+\hat{r}_j = Y_j - \hat{Y}_j = Y_j - (\hat{\alpha} + \hat{\beta}\hat{\theta}_j + \hat{\gamma}_1\text{Elev}_j + \hat{\gamma}_2\text{Slope}_j)
+\end{equation}
+
+A positive residual ($\hat{r}_j > 0$) indicates more economic activity than the poverty rate predicts. The identifying assumption is that the non-coca relationship between poverty and satellite signals is the correct counterfactual for what coca municipalities would look like absent the unmeasured economy.
+
+This assumption could fail if coca municipalities differ from non-coca municipalities in ways that affect satellite signals but are not captured by $\hat{\theta}$ and the geographic controls. Three features of the design address this concern. First, elevation controls absorb the first-order geographic correlate of both coca suitability and satellite signal (tropical lowlands have different background NO$_2$ than highlands). Second, the Yungas placebo has the same crop, similar poverty rates, and similar elevation range but shows no satellite excess---ruling out ``coca cultivation per se'' as the confound. Third, Colomi provides an internal placebo within Chapare: administratively part of the coca zone but located at 3,254 meters in the highland transition, it registers near-zero residuals on both proxies.
+
+\subsection{Seasonal NO$_2$ decomposition}
+
+The key identification for cocaine processing rests on the seasonal structure of combustion. Dry-season NO$_2$ in tropical Chapare captures both agricultural burning (slash-and-burn before planting) and laboratory combustion. Wet-season NO$_2$ captures laboratory combustion only, since there is no agricultural burning during the rainy months. The specification:
+\begin{equation}
+\text{NO}_{2,jt} = \alpha + \beta_1\text{Chapare}_j + \beta_2\text{Wet}_t + \beta_3(\text{Chapare}_j \times \text{Wet}_t) + \delta_y + \delta_m + \varepsilon_{jt}
+\label{eq:seasonal}
+\end{equation}
+where $\delta_y$ and $\delta_m$ are year and month fixed effects. Under the null of no cocaine processing, $\beta_1$ captures geographic and agricultural differences and $\beta_3 = 0$. Under the alternative, $\beta_3 > 0$ because labs operate year-round while burning is seasonal. In the data, $\hat{\beta}_1 = 3.70$ (dry-season Chapare premium) and $\hat{\beta}_3 = -2.02$ (the premium shrinks by 2.0 $\mu$mol/m$^2$ in the wet season but remains positive at $\hat{\beta}_1 + \hat{\beta}_3 = 1.68$). Both coefficients are significant at $p < 0.001$.
+
+\subsection{The recession natural experiment}
+
+The 2024--2025 crisis provides a third identification layer. If the satellite signals in Chapare track the formal economy, Chapare should contract like comparable non-coca municipalities. If they track the cocaine economy, they should respond to cocaine-specific shocks:
+\begin{equation}
+Y_{jt} = \alpha + \beta_1\text{Chapare}_j + \beta_2\text{Post2024}_t + \beta_3(\text{Chapare}_j \times \text{Post2024}_t) + \delta_y + \delta_m + \varepsilon_{jt}
+\end{equation}
+
+The coefficient $\hat{\beta}_3 = -0.042$ ($p = 0.03$) for log nightlights indicates Chapare nightlights dropped \textit{more} than non-coca during the recession---consistent with the dollar crisis disrupting precursor imports and cocaine production, not with coca acting as a recession buffer. The NO$_2$ evidence reinforces this: the wet-season Chapare premium fell from 47\% (2023) to 12\% (2025).
+
+
+%===================================================================
+\section{Results}
+%===================================================================
+
+\subsection{The poverty--luminosity gap}
+
+Table~\ref{tab:nl_residuals} reports nightlight residuals from equation~\eqref{eq:prediction} for the 2023 cross-section. The prediction model achieves $R^2 = 0.14$ on 279 non-coca municipalities with poverty rate and elevation as predictors. Chapare municipalities are systematically above the fitted line: the mean residual is $+0.245$ log points, equivalent to 28\% excess brightness. Chimor\'{e} shows $+37$\%, Shinahota $+40$\%, and Entre R\'{i}os $+62$\%. Two municipalities show small residuals: Colomi ($+1$\%), the highland placebo at 3,254 meters, and Villa Tunari ($+4$\%), the largest municipality by area, whose mean radiance is diluted by extensive uninhabited forest in Carrasco National Park.
+
+The Yungas placebo registers a mean residual of $-0.07$ log points ($-6$\%). The reversal is informative: Yungas municipalities are, if anything, \textit{dimmer} than their poverty rate predicts. The same crop, similar poverty levels, no excess signal.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Nightlight Residuals: Chapare vs.\ SAE-Predicted Level (2023)}
+\label{tab:nl_residuals}
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+Municipality & $\hat{\theta}$ & Actual $\log(R)$ & Predicted & Residual & \% Excess \\
+\midrule
+\multicolumn{6}{l}{\textit{Chapare}} \\
+Chimor\'{e} & 0.397 & $-0.93$ & $-1.25$ & $+0.31$ & $+36.8$ \\
+Entre R\'{i}os & 0.406 & $-0.73$ & $-1.22$ & $+0.49$ & $+62.4$ \\
+Puerto Villarroel & 0.387 & $-0.92$ & $-1.20$ & $+0.29$ & $+33.2$ \\
+Shinahota & 0.378 & $-0.79$ & $-1.13$ & $+0.33$ & $+39.6$ \\
+Colomi & 0.399 & $-0.70$ & $-0.71$ & $+0.01$ & $+1.2$ \\
+Villa Tunari & 0.396 & $-1.07$ & $-1.11$ & $+0.04$ & $+4.2$ \\
+\textbf{Mean} & \textbf{0.394} & & & $\mathbf{+0.25}$ & $\mathbf{+27.8}$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Yungas}} \\
+Caranavi & 0.441 & $-0.98$ & $-1.20$ & $+0.21$ & $+23.8$ \\
+Chulumani & 0.373 & $-0.88$ & $-0.86$ & $-0.02$ & $-1.7$ \\
+Coroico & 0.395 & $-1.13$ & $-0.91$ & $-0.22$ & $-19.4$ \\
+Irupana & 0.412 & $-1.13$ & $-0.86$ & $-0.28$ & $-24.3$ \\
+La Asunta & 0.409 & $-1.18$ & $-1.04$ & $-0.13$ & $-12.3$ \\
+Palos Blancos & 0.420 & $-1.19$ & $-1.22$ & $+0.03$ & $+3.3$ \\
+\textbf{Mean} & \textbf{0.408} & & & $\mathbf{-0.07}$ & $\mathbf{-6.4}$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} $\hat{\theta}$ is the SAE-calibrated poverty rate. $R$ is mean annual VIIRS radiance (nW/cm$^2$/sr). The prediction model is OLS on 279 non-coca municipalities: $\log(R + 0.01) = \alpha + \beta\hat{\theta} + \gamma\text{Elev} + \varepsilon$, $R^2 = 0.142$. Residuals computed for the 2023 cross-section. \% Excess $= (\exp(\hat{r}) - 1) \times 100$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\subsection{The poverty--NO$_2$ gap}
+
+Table~\ref{tab:no2_residuals} reports the NO$_2$ residuals. The prediction model achieves $R^2 = 0.44$ on non-coca municipalities, substantially tighter than the nightlight model. Chapare shows a mean excess of $+2.0$ $\mu$mol/m$^2$ ($+18$\%). Chimor\'{e} leads at $+4.9$ $\mu$mol/m$^2$ ($+39$\%), followed by Puerto Villarroel ($+17$\%) and Villa Tunari ($+17$\%). Colomi, the highland placebo, shows $-4$\%.
+
+The Yungas again sits on the line: mean residual $-0.5$ $\mu$mol/m$^2$ ($-5$\%). This contrast separates the coca-cultivation channel from the cocaine-processing channel. Both zones grow coca. Only one refines cocaine. Only one shows excess NO$_2$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{NO$_2$ Residuals: Chapare vs.\ SAE-Predicted Level (2023)}
+\label{tab:no2_residuals}
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+Municipality & $\hat{\theta}$ & Actual NO$_2$ & Predicted & Residual & \% Excess \\
+\midrule
+\multicolumn{6}{l}{\textit{Chapare}} \\
+Chimor\'{e} & 0.397 & 17.6 & 12.7 & $+4.9$ & $+38.6$ \\
+Entre R\'{i}os & 0.406 & 14.4 & 12.0 & $+2.4$ & $+19.8$ \\
+Puerto Villarroel & 0.387 & 14.9 & 12.7 & $+2.2$ & $+17.0$ \\
+Shinahota & 0.378 & 13.2 & 12.3 & $+0.9$ & $+7.2$ \\
+Colomi & 0.399 & 6.8 & 7.1 & $-0.3$ & $-4.3$ \\
+Villa Tunari & 0.396 & 13.3 & 11.4 & $+1.9$ & $+16.6$ \\
+\textbf{Mean} & \textbf{0.394} & & & $\mathbf{+2.0}$ & $\mathbf{+17.5}$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Yungas}} \\
+Mean (6 mun.) & 0.408 & 9.4 & 9.8 & $-0.5$ & $-4.7$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} NO$_2$ in $\mu$mol/m$^2$. Prediction model: NO$_2 = \alpha + \beta\hat{\theta} + \gamma\text{Elev} + \varepsilon$, $R^2 = 0.441$, $N = 279$ non-coca municipalities. Residuals for 2023 cross-section.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\subsection{Seasonal decomposition: fingerprinting cocaine processing}
+
+Table~\ref{tab:seasonal} reports the wet-season Chapare NO$_2$ premium over non-coca municipalities, by year. The premium fluctuates between 20\% and 29\% from 2018 to 2022, then spikes to 47\% in 2023---the year cocaine HCl seizures hit 21.3 tons. It falls to 32\% in 2024 as the macroeconomic crisis begins, and collapses to 12\% in 2025 when the dollar shortage disrupted precursor-chemical imports.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Wet-Season NO$_2$ Premium: Chapare over Non-Coca (\%)}
+\label{tab:seasonal}
+\begin{tabular}{lccc}
+\toprule
+Year & Wet-season premium (\%) & Dry-season premium (\%) & HCl seized (tons) \\
+\midrule
+2018 & 26.5 & 36.1 & --- \\
+2019 & 29.2 & 21.8 & --- \\
+2020 & 21.0 & 24.4 & 5.8 \\
+2021 & 20.2 & 30.3 & --- \\
+2022 & 26.3 & 35.4 & --- \\
+2023 & \textbf{47.0} & \textbf{58.3} & \textbf{21.3} \\
+2024 & 31.6 & 38.0 & --- \\
+2025 & 11.6 & 29.5 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dry-season premium is consistently larger than the wet-season premium, reflecting the overlay of agricultural burning on top of lab activity. The ratio of wet-to-dry premiums is informative about the composition of Chapare's excess combustion. A ratio of 1.0 would indicate that all excess NO$_2$ is non-seasonal (i.e., labs). A ratio near 0.0 would indicate that the entire premium is seasonal (i.e., agriculture). The observed ratio averages 0.67 across years, suggesting roughly two-thirds of the excess combustion in Chapare is non-agricultural---a substantial share attributable to processing rather than farming.
+
+
+\subsection{The recession test}
+
+The 2024--2025 recession produced differential effects across zones. Nightlights indexed to 2023=100 show Chapare declining to 93 (a 7\% drop), Yungas to 88 ($-12$\%), and non-coca to 96 ($-4$\%). Chapare's excess brightness narrowed during the crisis, consistent with the cocaine economy being disrupted by dollar scarcity rather than insulated from it.
+
+The formal regression confirms: $\hat{\beta}_{\text{Chapare}\times\text{Recession}} = -0.042$ ($t = -2.16$, $p = 0.03$), indicating that Chapare nightlights fell significantly more than the non-coca baseline during the recession. The Yungas interaction is larger: $\hat{\beta}_{\text{Yungas}\times\text{Recession}} = -0.051$ ($t = -2.44$, $p = 0.01$). The coca economy is procyclical with respect to dollar availability, not countercyclical as a naive ``recession buffer'' story would predict. Precursor chemicals---sulfuric acid, acetone, gasoline, ether---are imported inputs priced in dollars; when dollars disappear, labs slow.
+
+
+\subsection{Within-Chapare spatial gradients}
+
+Municipality-level NO$_2$ decomposition reveals a spatial gradient consistent with known lab locations. Chimor\'{e} consistently leads with annual mean NO$_2$ of 17.6 $\mu$mol/m$^2$ in 2023---60\% above the non-coca mean. Puerto Villarroel is second at 14.9, followed by Villa Tunari (13.3), Shinahota (13.2), and Entre R\'{i}os (14.4). Colomi, at 3,254 meters in the highland transition, registers 6.8---below the non-coca mean.
+
+Chimor\'{e} and Puerto Villarroel are adjacent to Carrasco National Park, where FELCN reports the highest concentration of mega-laboratories. The spatial gradient---NO$_2$ declining with distance from the park perimeter---provides a geographic placebo within the treatment group. The coca is everywhere in Chapare; the combustion concentrates where the labs are.
+
+
+%===================================================================
+\section{Discussion}
+%===================================================================
+
+\subsection{What the census cannot see}
+
+The combined satellite evidence establishes that Chapare municipalities exhibit substantially more economic activity than their census-based poverty rates predict. The two channels---luminosity and atmospheric chemistry---capture different dimensions of the unmeasured economy. Nightlight excess ($+28$\%) reflects residential and commercial consumption, including electricity use, settlement growth, and vehicle lighting. NO$_2$ excess ($+18$\%) reflects production-side combustion: diesel generators powering laboratories, chemical-processing fires, and the energetic requirements of converting coca paste to cocaine hydrochloride.
+
+The Yungas contrast is the identification that separates these channels from alternative explanations. Andersen's unfinished-migration mechanism can explain why nightlights might be anomalous (people using electricity part-time in two locations). It cannot explain why Chimor\'{e} emits 39\% more NO$_2$ than its poverty rate predicts. Seasonal migration does not generate tropospheric combustion byproducts. The wet-season NO$_2$ premium, its temporal covariation with HCl seizure records, and its spatial concentration near known lab zones collectively identify cocaine processing as a significant component of the unmeasured economy.
+
+\subsection{Implications for poverty measurement and targeting}
+
+If the true poverty rate in Chapare is lower than the SAE estimate of 39\%, then census-based targeting systems---proxy means tests (PMT), SAE-based allocation formulae, and NBI classifications---systematically misallocate transfers. Households classified as poor on census observables but earning unreported coca income receive social protection intended for the genuinely destitute. The magnitude of misallocation depends on the share of Chapare households participating in the cocaine economy, which the satellite evidence cannot resolve at the household level. The aggregate municipal signal, however, is unambiguous: Chapare is not a typical 39\%-poverty zone.
+
+This finding connects to the broader PMT-versus-DRF debate: PMT fails here not because the model is misspecified but because the data input---the census---is structurally incomplete. Any targeting system that relies on self-reported income, asset surveys, or administrative records will share this vulnerability in regions where the dominant income source is illegal.
+
+\subsection{Implications for drug policy}
+
+Eradication and alternative-development programs premised on ``Chapare is poor, coca is a subsistence crop'' rest on the same blind census. The satellite evidence suggests the Chapare economy is substantially more productive than official statistics indicate, and that the ``industrialization'' of cocaine processing has already occurred---just not the kind that development practitioners celebrate. Policy interventions calibrated to a subsistence-farming community will miss the target if the actual economic structure is that of an industrial commodity-processing zone.
+
+\subsection{Limitations}
+
+Several caveats apply. First, TROPOMI resolution (3.5$\times$5.5 km) prevents identification of individual laboratories; the evidence operates at the municipal level. Future work with Sentinel-2 blue-band NO$_2$ proxies at 10--60 meter resolution could resolve individual sources. Second, the seasonal decomposition is the sole identification for the lab-versus-burning component; incorporation of NASA FIRMS fire detections would allow direct subtraction of biomass-burning NO$_2$ and produce a cleaner processing residual. Third, the prediction model assumes the non-coca relationship between poverty and satellite signals is the correct counterfactual; violation would require unobserved municipality characteristics that correlate with both satellite signals and coca status after controlling for poverty rate, elevation, and slope. The Yungas and Colomi placebos partially address this. Fourth, the analysis is ecological: municipality-level residuals cannot identify which households capture coca income. The satellites see the aggregate footprint, not the within-municipality distribution.
+
+
+%===================================================================
+\section{Conclusion}
+%===================================================================
+
+Census-based poverty maps are not wrong in the statistical sense---they accurately reflect what the census can see. But in zones where the dominant economic activity is illegal, what the census can see is a fraction of the true economy. Chapare municipalities register a 39\% poverty rate in the best available SAE estimates. The satellites say these municipalities are 28\% brighter and emit 18\% more combustion byproducts than comparable non-coca municipalities at the same poverty level. The seasonal structure of NO$_2$ points to cocaine processing as a significant source of the discrepancy: the wet-season premium tracks the cocaine production cycle, peaking when HCl seizures peak and collapsing when precursor imports dry up.
+
+The methodological point generalizes. Any country with a large illegal-commodity sector---Afghanistan's poppy zones, Peru's informal gold belt, Colombia's coca departments, Myanmar's methamphetamine production areas---faces the same structural blindness in its census-based welfare statistics. The satellite triangulation demonstrated here---nightlights for consumption, NO$_2$ for production, building footprints for accumulated investment---provides a template for independent measurement wherever administrative records cannot be trusted.
+
+The political-economy point is narrower but no less consequential. Nobody in Bolivia's institutional ecosystem had an incentive to produce this measurement. The census-taking INE operates under a government whose political base is the Chapare cocalero movement. The cocalero unions need official poverty to legitimize legal coca expansion. The multilateral system produced seventeen years of Chapare poverty analysis without once incorporating the production-side data that UNODC publishes annually from the same region. The satellites don't have these constraints. They measure what is there, not what is convenient.
+
+\vspace{12pt}
+\noindent The satellites don't have that problem.
+
+
+\end{document}

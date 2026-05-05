@@ -1,0 +1,137 @@
+data_root: census_cannot_see
+
+boundaries:
+  dir: census_cannot_see/01_boundaries
+  municipios_gpkg: census_cannot_see/01_boundaries/bolivia_municipios.gpkg
+  gadm_zip: census_cannot_see/01_boundaries/raw/gadm41_BOL.gpkg.zip
+  gadm_gpkg: census_cannot_see/01_boundaries/raw/gadm41_BOL.gpkg
+
+nightlights:
+  dir: census_cannot_see/02_nightlights
+  raw_dir: census_cannot_see/02_nightlights/raw
+  panel_csv: census_cannot_see/02_nightlights/municipal_nightlights.csv
+  collection: NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG
+  band: avg_rad
+  start: '2014-01-01'
+  end: '2025-12-31'
+
+no2:
+  dir: census_cannot_see/03_no2
+  monthly_csv: census_cannot_see/03_no2/municipal_no2_monthly.csv
+  seasonal_csv: census_cannot_see/03_no2/municipal_no2_seasonal.csv
+  collection: COPERNICUS/S5P/OFFL/L3_NO2
+  band: tropospheric_NO2_column_number_density
+  start: '2018-06-01'
+  end: '2025-12-31'
+  wet_months: [11, 12, 1, 2, 3, 4]
+  dry_months: [5, 6, 7, 8, 9, 10]
+
+buildings:
+  dir: census_cannot_see/04_buildings
+  panel_csv: census_cannot_see/04_buildings/municipal_buildings.csv
+  open_buildings_collection: GOOGLE/Research/open-buildings/v3/polygons
+  confidence_min: 0.7
+
+sentinel2:
+  dir: census_cannot_see/05_sentinel2
+  panel_csv: census_cannot_see/05_sentinel2/municipal_indices_annual.csv
+  collection: COPERNICUS/S2_SR_HARMONIZED
+  start: '2016-01-01'
+  end: '2025-12-31'
+  cloud_pct_max: 20
+
+coca:
+  dir: census_cannot_see/06_coca
+  panel_csv: census_cannot_see/06_coca/coca_cultivation_annual.csv
+
+census:
+  dir: census_cannot_see/07_census
+
+felcn:
+  dir: census_cannot_see/08_felcn
+  annual_csv: census_cannot_see/08_felcn/felcn_annual.csv
+  events_csv: census_cannot_see/08_felcn/felcn_events_geocoded.csv
+
+auxiliary:
+  dir: census_cannot_see/09_auxiliary
+  dem_collection: USGS/SRTMGL1_003
+  chirps_collection: UCSB-CHG/CHIRPS/DAILY
+  era5_collection: ECMWF/ERA5_LAND/MONTHLY_AGGR
+  worldpop_collection: WorldPop/GP/100m/pop
+  firms_csv: census_cannot_see/09_auxiliary/firms_fires_bolivia.csv
+  osm_pbf: census_cannot_see/09_auxiliary/bolivia-latest.osm.pbf
+  roads_csv: census_cannot_see/09_auxiliary/municipal_roads.csv
+  elevation_csv: census_cannot_see/09_auxiliary/municipal_elevation.csv
+  climate_csv: census_cannot_see/09_auxiliary/municipal_climate_monthly.csv
+  worldpop_csv: census_cannot_see/09_auxiliary/municipal_worldpop_annual.csv
+  borders_csv: census_cannot_see/09_auxiliary/municipal_border_distances.csv
+
+panel:
+  out_csv: census_cannot_see/municipal_panel.csv
+
+# v2 addendum sources
+firms_v2:
+  dir: census_cannot_see/10_firms_fires
+  monthly_csv: census_cannot_see/10_firms_fires/firms_fires_municipal.csv
+
+felcn_v2:
+  dir: census_cannot_see/11_felcn
+  annual_csv: census_cannot_see/11_felcn/felcn_annual.csv
+  events_csv: census_cannot_see/11_felcn/felcn_events.csv
+  hcl_series_csv: census_cannot_see/11_felcn/hcl_seizures_annual.csv
+
+digeco:
+  dir: census_cannot_see/12_digeco_prices
+  prices_csv: census_cannot_see/12_digeco_prices/coca_leaf_prices_monthly.csv
+  cato_registry_csv: census_cannot_see/12_digeco_prices/cato_registry.csv
+
+chutos:
+  dir: census_cannot_see/13_chutos
+  daily_no2_dir: census_cannot_see/13_chutos/daily_no2
+  daily_no2_csv: census_cannot_see/13_chutos/daily_no2/no2_daily_dow.csv
+  weekly_decomp_csv: census_cannot_see/13_chutos/daily_no2/no2_weekly_decomp.csv
+  vehicles_csv: census_cannot_see/13_chutos/vehicle_registration/vehicle_registration.csv
+  fleet_csv: census_cannot_see/13_chutos/chuto_fleet_estimates.csv
+  collection: COPERNICUS/S5P/OFFL/L3_NO2
+  band: tropospheric_NO2_column_number_density
+  start: '2018-06-01'
+  end: '2025-12-31'
+
+mining:
+  dir: census_cannot_see/14_mining
+  ndvi_corridors_csv: census_cannot_see/14_mining/ndvi_corridors/mining_ndvi_corridors.csv
+  co_monthly_csv: census_cannot_see/14_mining/co_product/co_monthly_municipal.csv
+  concessions_dir: census_cannot_see/14_mining/concessions
+  gold_production_csv: census_cannot_see/14_mining/gold_production_annual.csv
+  co_collection: COPERNICUS/S5P/OFFL/L3_CO
+  co_band: CO_column_number_density
+  rivers:
+    - {name: tipuani, lat: -15.5, lon: -68.1, buffer_m: 500}
+    - {name: mapiri,  lat: -15.2, lon: -68.2, buffer_m: 500}
+    - {name: kaka,    lat: -15.5, lon: -68.1, buffer_m: 500}
+    - {name: suches,  lat: -14.8, lon: -69.2, buffer_m: 500}
+  ndvi_drop_threshold: 0.2
+
+priors:
+  dir: census_cannot_see/15_priors
+  ecological_csv: census_cannot_see/15_priors/ecological/coca_suitability_municipal.csv
+  news_csv: census_cannot_see/15_priors/news/news_prior.csv
+  census_anomaly_csv: census_cannot_see/15_priors/census_anomaly/census_anomaly_municipal.csv
+
+validation:
+  dir: census_cannot_see/16_validation
+  unodc_production_csv: census_cannot_see/16_validation/unodc_production/unodc_production_annual.csv
+  seizure_series_csv: census_cannot_see/16_validation/seizure_series/seizure_series_annual.csv
+
+panel_v2:
+  out_csv: census_cannot_see/municipal_panel_v2.csv
+
+crs:
+  storage: EPSG:4326
+  area: EPSG:32720
+
+bolivia_bbox: [-69.64, -22.90, -57.45, -9.68]
+
+gee:
+  drive_folder: coca_gee_exports
+  gcs_prefix: coca

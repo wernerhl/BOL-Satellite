@@ -1,0 +1,78 @@
+# Geographic-reference zones from geographic_reference.md
+# Used for prioritization, case-study extraction, and validation.
+
+bolivia_bbox: {north: -9.68, south: -22.90, west: -69.64, east: -57.45}
+
+coca_zones:
+  chapare:
+    bbox: {north: -16.20, south: -17.30, west: -66.00, east: -64.70}
+    municipalities:
+      - {name: Villa Tunari,      lat: -16.917, lon: -65.367, province: Chapare,  notes: cocalero heart}
+      - {name: Shinahota,         lat: -16.967, lon: -65.233, province: Tiraque,  notes: split 2009}
+      - {name: Chimoré,           lat: -16.983, lon: -65.150, province: Carrasco, notes: FELCN hub}
+      - {name: Puerto Villarroel, lat: -16.850, lon: -64.783, province: Carrasco, notes: river corridor}
+      - {name: Entre Ríos,        lat: -17.117, lon: -64.200, province: Carrasco, notes: eastern frontier}
+      - {name: Colomi,            lat: -17.333, lon: -65.867, province: Chapare,  notes: transition zone}
+  yungas:
+    bbox: {north: -15.70, south: -16.80, west: -68.30, east: -67.00}
+    municipalities:
+      - {name: Coroico,        lat: -16.183, lon: -68.017, province: Nor Yungas}
+      - {name: Chulumani,      lat: -16.400, lon: -67.533, province: Sud Yungas}
+      - {name: Irupana,        lat: -16.483, lon: -67.433, province: Sud Yungas}
+      - {name: La Asunta,      lat: -16.133, lon: -67.283, province: Sud Yungas}
+      - {name: Caranavi,       lat: -15.833, lon: -67.567, province: Caranavi}
+      - {name: Palos Blancos,  lat: -15.583, lon: -67.117, province: Sud Yungas}
+  northern_la_paz:
+    bbox: {north: -14.50, south: -15.50, west: -68.50, east: -67.50}
+    municipalities:
+      - {name: Apolo, lat: -14.717, lon: -68.417}
+
+trafficking_hub:
+  santa_cruz:
+    bbox: {north: -17.60, south: -17.90, west: -63.30, east: -63.00}
+    city_center: {lat: -17.783, lon: -63.182}
+    municipalities:
+      - {name: Yapacaní,        lat: -17.383, lon: -63.883}
+      - {name: San Germán,      lat: -17.200, lon: -63.800}
+      - {name: Montero,         lat: -17.333, lon: -63.250}
+      - {name: Puerto Suárez,   lat: -18.950, lon: -57.800}
+      - {name: Puerto Quijarro, lat: -19.017, lon: -57.767}
+      - {name: San Matías,      lat: -16.367, lon: -58.400}
+
+comparison:
+  tropical_no_coca:
+    - {name: San Julián,     lat: -16.850, lon: -62.617, dept: Santa Cruz}
+    - {name: Cuatro Cañadas, lat: -17.083, lon: -62.183, dept: Santa Cruz}
+    - {name: San Pedro,      lat: -16.333, lon: -64.100, dept: Santa Cruz}
+    - {name: Rurrenabaque,   lat: -14.433, lon: -67.533, dept: Beni}
+    - {name: San Borja,      lat: -14.850, lon: -66.750, dept: Beni}
+    - {name: Riberalta,      lat: -11.000, lon: -66.067, dept: Beni}
+    - {name: Guanay,         lat: -15.483, lon: -68.133, dept: La Paz}
+  highland_rural:
+    - {name: Tapacarí,      lat: -17.583, lon: -66.550, dept: Cochabamba}
+    - {name: Independencia, lat: -17.100, lon: -66.817, dept: Cochabamba}
+    - {name: Bolívar,       lat: -17.950, lon: -66.033, dept: Cochabamba}
+    - {name: Arque,         lat: -17.850, lon: -66.317, dept: Cochabamba}
+    - {name: Pocoata,       lat: -18.483, lon: -65.817, dept: Potosí}
+
+infrastructure:
+  legal_coca_markets:
+    - {name: Villa Fátima market La Paz, lat: -16.483, lon: -68.117}
+    - {name: Sacaba market Cochabamba,   lat: -17.400, lon: -66.017}
+  airstrips:
+    - {area: Monteverde TCO,         lat: -16.100, lon: -64.900}
+    - {area: Bulo Bulo,              lat: -17.050, lon: -64.950}
+    - {area: San Matías border zone, lat: -16.400, lon: -58.400}
+  national_parks_lab_activity:
+    - {name: Carrasco NP,            lat: -17.400, lon: -65.100, notes: 90% of labs per FELCN}
+    - {name: Amboró NP,              lat: -17.800, lon: -64.000}
+    - {name: Isiboro-Sécure (TIPNIS), lat: -16.100, lon: -65.700}
+
+temporal_windows:
+  census_baseline_year: 2012
+  pre_tropomi:    [2014, 2017]
+  tropomi_baseline: [2018, 2019]
+  covid:          [2020, 2020]
+  boom:           [2021, 2023]
+  recession:      [2024, 2026]
+  full_panel:     [2014, 2026]

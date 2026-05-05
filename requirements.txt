@@ -1,0 +1,16 @@
+earthengine-api>=1.6
+geemap>=0.32
+google-cloud-storage>=2.14
+google-auth>=2.28
+geopandas>=1.0
+pyogrio>=0.10
+shapely>=2.0
+rasterio>=1.4
+rioxarray>=0.16
+xarray>=2024.6
+pandas>=2.2
+numpy>=1.26
+pyyaml>=6.0
+python-dotenv>=1.0
+requests>=2.31
+pyproj>=3.6

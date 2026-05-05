@@ -1,0 +1,25 @@
+# --- secrets / cruft ---
+.env
+.DS_Store
+__pycache__/
+*.pyc
+logs/
+
+# --- raw files >100 MB (GitHub hard cap); regenerable via Makefile ---
+census_cannot_see/02_nightlights/raw/
+census_cannot_see/01_boundaries/raw/
+
+# OSM Bolivia PBF — `make osm` redownloads (~170 MB)
+census_cannot_see/09_auxiliary/bolivia-latest.osm.pbf
+
+# FIRMS raw point-level archive (~1.1 GB combined + ~1 GB per-source);
+# the aggregated municipal panel firms_fires_municipal.csv IS pushed.
+# Regenerable via `make firms` once FIRMS_MAP_KEY is set in .env.
+census_cannot_see/09_auxiliary/firms_fires_bolivia.csv
+census_cannot_see/09_auxiliary/firms_viirs_snpp_sp.csv
+census_cannot_see/09_auxiliary/firms_viirs_noaa20_sp.csv
+census_cannot_see/09_auxiliary/firms_modis_sp.csv
+
+# Daily NO₂×DOW raw (~122 MB); the collapsed no2_weekly_decomp.csv IS pushed.
+# Regenerable via `make v2-no2-daily` followed by aggregate_no2_dow.py.
+census_cannot_see/13_chutos/daily_no2/no2_daily_dow.csv

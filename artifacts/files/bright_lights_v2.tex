@@ -1,0 +1,379 @@
+\documentclass[12pt]{article}
+\usepackage{mathpazo}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{float}
+\usepackage{xcolor}
+
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% Command for flagging data needs
+\newcommand{\dataneeded}[1]{\textcolor{red}{\textbf{[DATA NEEDED: #1]}}}
+\newcommand{\tocomplete}[1]{\textcolor{orange}{\textbf{[TO COMPLETE: #1]}}}
+
+\title{\textbf{Bright Lights, Poor Census:\\Satellite Detection of Unmeasured Economies}}
+\author{Werner Hernani-Limarino\thanks{wernerhl@gmail.com. The opinions expressed herein do not reflect those of any affiliated institution. All errors are the author's.}}
+\date{\today \\ \textcolor{red}{\textit{First pass --- placeholders marked in color}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Official statistics systematically miss economic activity that operates outside regulated infrastructure. I develop a Bayesian framework that detects and measures unmeasured economies from satellite atmospheric data, without requiring prior knowledge of where illegal activity occurs. The method trains a prediction surface---census observables $\rightarrow$ tropospheric NO$_2$---on all municipalities, computes residuals, and combines them with geographic priors and temporal-seasonal signatures to produce posterior probabilities of unmeasured activity for each location. Applied to Bolivia's 344 municipalities, the algorithm blindly identifies the Chapare coca-processing zone (Chimor\'{e} at the 99th percentile of residuals, posterior probability 0.77), correctly rejects the Yungas legal-coca zone (posteriors $< 0.04$), and flags previously undocumented anomalies along the Beni trafficking corridor and the Yapacan\'{i} lab frontier. The spectral decomposition of NO$_2$ generalizes across illegal sectors: seasonal structure identifies coca/cocaine processing, weekly cycles identify unregistered vehicle fleets (\textit{autos chutos}), and spatial anomalies along river corridors identify illegal mining. Applying the estimated unmeasured income to the DRF welfare distribution, poverty in the Chapare is overstated by approximately 50\% and measured inequality is overstated by 5--6 Gini points---a consequence of the sindicato system's broad-based distribution of coca rents.
+
+\vspace{6pt}
+\noindent \textbf{JEL:} I32, O17, O12, K42, Q56, C11\\
+\textbf{Keywords:} unmeasured economy, satellite remote sensing, tropospheric NO$_2$, Bayesian detection, coca economy, informal economy, Bolivia
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+%===================================================================
+\section{Introduction}
+\label{sec:intro}
+%===================================================================
+
+Every national statistical system shares a structural defect: it can only measure economic activity that touches regulated infrastructure. Income that flows through formal employment, registered businesses, metered utilities, and taxable transactions enters the accounts. Income that does not---because the activity is illegal, because the participants avoid detection, because the institutional capacity to observe does not reach the relevant geography---is missing. The size of this missing economy varies across countries and sectors, but the instruments available to estimate it have not changed in decades: currency demand (Tanzi 1983), electricity consumption (Kaufmann and Kaliberda 1996), MIMIC models (Schneider and Medina 2018), and labor-force discrepancy methods. All operate at the national level, all require strong parametric assumptions, and none produces a map.
+
+This paper develops a method that produces a map. The instrument is tropospheric nitrogen dioxide (NO$_2$) measured by the TROPOMI sensor on ESA's Sentinel-5P satellite, operational since mid-2018. NO$_2$ is a byproduct of high-temperature combustion---diesel generators, chemical processing, vehicle engines, biomass burning. In the formal economy, NO$_2$ correlates with GDP because industrial production, transportation, and electricity generation all combust fuel. In the unmeasured economy, NO$_2$ correlates with production for the same reason---clandestine laboratories run diesel generators, illegal mining uses diesel pumps, unregistered vehicles burn gasoline---but none of this combustion is recorded in any administrative dataset.
+
+The identification strategy exploits the gap. I estimate the relationship between census-observable characteristics and NO$_2$ across all municipalities in a country. Municipalities where the census accurately captures the full economy should sit on the fitted surface. Municipalities where the census misses a significant production sector should sit above it---they combust more than their census profile predicts. The residual measures the unmeasured economy's atmospheric footprint.
+
+Three features of the NO$_2$ signal enable decomposition across illegal sectors. First, the \textbf{seasonal structure}: in tropical agricultural zones, biomass burning is concentrated in the dry season (May--October), while clandestine laboratory operations run year-round. Wet-season NO$_2$ excess---combustion in months when no legitimate burning occurs---fingerprints industrial processing. Second, the \textbf{weekly structure}: traffic-generated NO$_2$ follows a weekday/weekend cycle driven by commuting patterns. The excess weekday NO$_2$ beyond what the registered vehicle fleet predicts measures unregistered vehicles. Third, the \textbf{spatial structure}: NO$_2$ along remote river corridors where no formal industry exists identifies illegal extraction activity.
+
+I embed these signals in a Bayesian framework. The prior incorporates geographic suitability---ecological conditions, remoteness, proximity to borders---estimated either from external data (out-of-country coca suitability models), from news frequency (geocoded press reports of illegal activity), or from the statistical system's own uncertainty (the conditional variance of the poverty model). The likelihood combines the NO$_2$ residual, the seasonal ratio, and the temporal trend. The posterior gives, for each municipality, the probability that it hosts unmeasured economic activity. No labels are used in estimation. The algorithm discovers where the unmeasured economy is.
+
+I apply the framework to Bolivia, a country where three major unmeasured sectors coexist: coca/cocaine production (estimated at 2--4\% of GDP), unregistered vehicle imports (\textit{autos chutos}, an estimated 500,000--1,000,000 vehicles nationally), and illegal gold mining (concentrated in the Tipuani-Mapiri corridor). Bolivia also has a new census (2024), new Small Area Estimation poverty maps based on distributional random forests, and a macroeconomic crisis that provides a natural experiment---the 2025 dollar shortage disrupted precursor chemical imports for cocaine processing, producing a traceable collapse in the NO$_2$ signal.
+
+Five results emerge. First, the Bayesian algorithm blindly identifies Chimor\'{e}---the epicenter of Bolivia's cocaine processing---at posterior probability 0.77, ranking 9th out of 291 municipalities, without being told where coca is grown. It correctly assigns near-zero posteriors to the Yungas, where coca cultivation is legal and no processing occurs. Second, the seasonal decomposition confirms the mechanism: Chapare's wet-season NO$_2$ premium peaks at 47\% in 2023, the year HCl seizures reached 21.3 tons, and collapses to 12\% in 2025 when the dollar crisis disrupted precursor imports. Third, integrating the estimated unmeasured income into the DRF welfare distribution, poverty in the Chapare is overstated by approximately 50\% (from 32\% to 16\%) and measured inequality is overstated by 5--6 Gini points---a result of the sindicato's broad-based distribution of coca rents. Fourth, the algorithm flags previously undocumented anomalies: Yapacan\'{i} (posterior 0.61), on the Chapare--Santa Cruz corridor where lab activity is reportedly expanding; and San Borja, Loreto, and Rurrenabaque in Beni, along the Brazilian trafficking frontier. Fifth, the weekly and spatial decompositions provide a template for extending the method to \textit{autos chutos} and illegal mining, respectively.
+
+The contribution is methodological: a general, replicable, sensor-based framework for detecting and measuring unmeasured economies at subnational resolution, applicable anywhere the atmosphere is observed and the census is incomplete.
+
+\tocomplete{Final paragraph: roadmap of sections.}
+
+
+%===================================================================
+\section{A Bayesian Framework for Detecting Unmeasured Economies}
+\label{sec:framework}
+%===================================================================
+
+\subsection{The prediction surface}
+
+Let $Y_j$ denote the observed tropospheric NO$_2$ column density for municipality $j$, and let $\mathbf{X}_j$ denote a vector of census-observable characteristics: mean welfare, urbanization rate, elevation, slope, road density, building density, precipitation, temperature, and the SAE poverty rate. I estimate the prediction surface $\hat{f}(\mathbf{X})$ on the full sample using gradient-boosted regression trees with 10-fold cross-validation, producing leave-one-out residuals:
+\begin{equation}
+r_j = Y_j - \hat{f}_{-j}(\mathbf{X}_j)
+\end{equation}
+where $\hat{f}_{-j}$ is the model estimated excluding municipality $j$. The cross-validated prediction achieves $R^2 = 0.66$, indicating that census observables explain two-thirds of the cross-sectional variation in NO$_2$. The residual $r_j$ captures what the census cannot predict.
+
+\subsection{Prior specification}
+
+The prior probability $\pi_j = P(H_1^j)$ that municipality $j$ hosts unmeasured activity admits multiple specifications:
+
+\textbf{Flat prior:} $\pi_j = \bar{\pi}$ for all $j$, where $\bar{\pi}$ reflects the national base rate. Under a flat prior, the posterior is determined entirely by the data. This is the hardest test of the satellite signal's informational content.
+
+\textbf{Ecological prior:} Estimated from a coca-suitability model trained on georeferenced UNODC cultivation data from Colombia and Peru, using elevation, temperature, precipitation, slope, and land cover as predictors. Applied out-of-sample to Bolivian municipalities, $\pi_j$ reflects the ecological probability that location $j$ can sustain coca cultivation. \dataneeded{Colombia/Peru georeferenced UNODC coca data for ecological suitability model.}
+
+\textbf{News prior:} Constructed from geocoded press reports of drug-related activity. Let $n_j$ denote the count of drug-related articles mentioning municipality $j$ in a defined corpus. Then $\pi_j \propto n_j + \alpha$, where $\alpha$ is a smoothing constant. This captures the public information set about the geography of illegal activity. \dataneeded{Geocoded news corpus from La Linterna archive or equivalent primary-source pipeline. Count of drug-related articles per municipality.}
+
+\textbf{Census-anomaly prior:} The DRF model produces a conditional variance $\text{Var}(\hat{\theta}_j | \mathbf{X}_j)$ for each municipality. High conditional variance means the census observables poorly predict the income distribution---the model is uncertain. Municipalities where the SAE model is uncertain receive higher priors: $\pi_j \propto \text{Var}(\hat{\theta}_j | \mathbf{X}_j)$. This prior uses the statistical system's own uncertainty to identify its blind spots.
+
+\subsection{Likelihood}
+
+I construct the likelihood from three conditionally independent signals, each evaluated under the null ($H_0$: no unmeasured activity) and alternative ($H_1$: unmeasured activity present):
+
+\textbf{Signal 1: NO$_2$ residual} ($r_j$). Under $H_0$: $r_j \sim \mathcal{N}(\mu_0, \sigma_0^2)$, estimated robustly from the bulk of the residual distribution using median and MAD. Under $H_1$: $r_j \sim \mathcal{N}(\mu_0 + \delta_r, \sigma_0^2)$, where $\delta_r = 1.5\sigma_0$ represents a moderate shift. \tocomplete{Sensitivity analysis over $\delta_r \in \{1.0, 1.5, 2.0\}\sigma_0$.}
+
+\textbf{Signal 2: Wet/dry NO$_2$ ratio} ($w_j$). The ratio of mean wet-season to mean dry-season NO$_2$ over 2018--2023. Higher values indicate year-round combustion (processing) rather than seasonal combustion (agriculture). Same distributional structure as Signal 1.
+
+\textbf{Signal 3: NO$_2$ growth 2020--2023} ($g_j$). The proportional change in mean NO$_2$ over the cocaine boom period. Municipalities whose NO$_2$ grew faster than their census profile predicts during a known production boom receive higher likelihood under $H_1$.
+
+The log-likelihood ratio for municipality $j$ is:
+\begin{equation}
+\Lambda_j = \sum_{s \in \{r, w, g\}} \left[ \log \phi(x_j^s; \mu_0^s + \delta^s, \sigma_0^s) - \log \phi(x_j^s; \mu_0^s, \sigma_0^s) \right]
+\end{equation}
+
+\subsection{Posterior}
+
+The posterior probability of unmeasured activity is:
+\begin{equation}
+P(H_1^j | \text{data}) = \frac{1}{1 + \exp(-\Lambda_j - \log(\pi_j / (1 - \pi_j)))}
+\end{equation}
+
+Municipalities are ranked by posterior probability. The ranking is the primary output: a map of where the unmeasured economy most likely operates, derived entirely from the gap between what the census predicts and what the atmosphere reveals.
+
+
+%===================================================================
+\section{Data}
+\label{sec:data}
+%===================================================================
+
+\subsection{Satellite data}
+
+\textbf{TROPOMI tropospheric NO$_2$.} Daily column NO$_2$ density from Sentinel-5P, aggregated to municipality-month means for 2018--2025. Quality-filtered ($qa > 0.75$). Decomposed into wet season (November--April) and dry season (May--October) for the seasonal fingerprint, and into weekday (Monday--Friday) vs.\ weekend (Saturday--Sunday) for the weekly fingerprint.
+
+\dataneeded{Daily (not monthly) TROPOMI NO$_2$ with day-of-week tags for the weekly decomposition. Current panel has monthly aggregates only. The agent must re-extract from GEE at daily resolution, preserving the day-of-week variable.}
+
+\textbf{VIIRS nighttime radiance.} Monthly cloud-free composites, 2014--2025, $\sim$500m resolution. Used as a consumption-side proxy and as a feature in the census prediction surface.
+
+\textbf{Sentinel-2 derived indices.} NDVI for vegetation health, NDBI for built-up area, SWIR bands for roof material classification. Used as controls in the prediction surface and for the mining extension.
+
+\dataneeded{Sentinel-2 NDVI time series along the Tipuani-Mapiri-Guanay river corridors at 10m resolution for the mining application. Current panel has municipal means only; the mining detection requires pixel-level riparian analysis.}
+
+\textbf{Building footprints.} Google Open Buildings v3: count, total area, mean building size per municipality.
+
+\subsection{Census and poverty data}
+
+\textbf{DRF area estimates.} Municipality-level distributional random forest estimates for 343 municipalities: mean welfare, median welfare, poverty headcount ($\theta$), poverty gap (FGT1), severity (FGT2), Gini, conditional variance, and urban share. Derived from the 2024 Census and the Encuesta de Hogares.
+
+\textbf{Census microdata.} \dataneeded{2024 Census microdata at the household level for Chapare municipalities. Needed to compute within-municipality distributional statistics and to calibrate the simulation of unmeasured income addition. Specifically: housing materials, vehicle ownership (motorcycles, trucks), education, employment sector classification, number of household members.}
+
+\subsection{Validation data}
+
+\textbf{FELCN interdiction data.} \dataneeded{Laboratory destruction counts by municipality and year (2018--2025), distinguishing paste labs from HCl mega-labs. Cocaine base and HCl seizure quantities by department. Precursor chemical seizure quantities. Hectares eradicated by municipality. Source: FELCN annual reports, press releases, UNODC Bolivia monitoring reports. This is the primary validation dataset: if the NO$_2$ residual correlates with lab destruction counts across municipalities, the method is validated.}
+
+\textbf{UNODC coca cultivation.} \dataneeded{Municipal-level or at minimum province-level coca hectares for 2018--2024. Currently available only at regional level (Yungas, Chapare, other). If sub-regional data exists in the monitoring reports' density maps, digitize and georeference.}
+
+\textbf{Vehicle registration.} \dataneeded{Municipal-level registered vehicle counts from the RUAT (Registro \'{U}nico de Automotores de Transporte). Needed for the chutos extension: the gap between satellite-implied vehicle activity (weekday NO$_2$ excess) and registered vehicles = unregistered fleet. Source: ATT (Autoridad de Transporte y Telecomunicaciones) or INE transportation statistics.}
+
+\textbf{Mining permits.} \dataneeded{Georeferenced mining concessions and permits from AJAM (Autoridad Jurisdiccional Administrativa Minera). Needed to distinguish legal from illegal mining: NO$_2$ at mining sites without permits = illegal. Source: AJAM cadaster or GeoBolivia.}
+
+\textbf{Customs data.} \dataneeded{Monthly import volumes by border point from the Aduana Nacional. Needed for the contraband extension: formal trade volume $\rightarrow$ predicted corridor NO$_2$; excess = contraband. Source: INE trade statistics or Aduana Nacional.}
+
+\subsection{Prior construction data}
+
+\textbf{Colombia/Peru coca suitability.} \dataneeded{Georeferenced coca cultivation polygons from UNODC monitoring in Colombia (SIMCI) and Peru (CORAH/DEVIDA). Needed to train the ecological suitability model out-of-sample. Resolution: ideally 1 ha or finer. Available from UNODC's Open Data portal or from SIMCI directly.}
+
+\textbf{News corpus.} \dataneeded{Geocoded drug-related press articles from La Linterna archive or from a systematic scrape of Bolivian primary news sources (Los Tiempos, El Deber, P\'{a}gina Siete, ANF, ABI). Count per municipality per year. The geocoding must resolve to municipality level, not just department.}
+
+\textbf{FIRMS fire detections.} \dataneeded{NASA FIRMS active fire detections (VIIRS and MODIS) for Bolivia, 2014--2025, at point level. Needed to partial out biomass burning from the NO$_2$ signal --- fires explain seasonal NO$_2$, so the residual NO$_2$ after controlling for fire count and fire radiative power is a cleaner lab signal. Source: FIRMS download at firms.modaps.eosdis.nasa.gov.}
+
+\subsection{Geographic data}
+
+All geographic controls (SRTM elevation, CHIRPS precipitation, ERA5 temperature, OSM road density, distance to borders, municipality boundaries) are available in the current panel. No additional geographic data needed.
+
+
+%===================================================================
+\section{Application 1: Coca/Cocaine Processing}
+\label{sec:coca}
+%===================================================================
+
+\subsection{The prediction residual}
+
+The census prediction surface (gradient boosted trees, 10 census covariates, 10-fold CV $R^2 = 0.66$) produces cross-validated NO$_2$ residuals for all 291 municipalities with complete data. Chimor\'{e} registers a residual of $+4.6$ $\mu$mol/m$^2$ ($+35\%$), placing it at the 99th percentile of the non-coca distribution. Puerto Villarroel ($+15\%$, 95th percentile), Entre R\'{i}os ($+9\%$, 91st), Villa Tunari ($+7\%$, 87th), and Shinahota ($+5\%$, 81st) follow. Colomi, the highland municipality at 3,254m within the administrative Chapare but outside the lab zone, registers $+0.4\%$ (56th percentile)---the internal placebo.
+
+\subsection{Bayesian detection}
+
+Under the geographic prior, Chimor\'{e} achieves posterior 0.77 (rank 9/291). The data produces a 5.9$\times$ update from its prior of 0.13. The Yungas---six municipalities with similar ecology and crop---receive posteriors below 0.04, representing a 5$\times$ shrinkage from their prior. The algorithm discriminates between legal and illegal coca without being told which is which.
+
+Yapacan\'{i} (posterior 0.61, rank 11) emerges as a new detection along the Chapare--Santa Cruz corridor, consistent with recent FELCN reports of lab expansion into Ambor\'{o} National Park. San Borja, Loreto, and Rurrenabaque in Beni (posteriors 0.47--0.93) flag the Brazilian trafficking frontier.
+
+\tocomplete{Validate against FELCN lab destruction data at municipal level. Run correlation: posterior probability vs.\ lab destruction count. This is the key validation exercise.}
+
+\subsection{Seasonal decomposition}
+
+The wet-season NO$_2$ premium---Chapare's excess over non-coca municipalities during months without agricultural burning---tracks the cocaine production cycle:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Year & Wet premium (\%) & Dry premium (\%) & HCl seized (tons) \\
+\midrule
+2018 & 26.5 & 36.1 & --- \\
+2019 & 29.2 & 21.8 & --- \\
+2020 & 21.0 & 24.4 & 5.8 \\
+2021 & 20.2 & 30.3 & --- \\
+2022 & 26.3 & 35.4 & --- \\
+2023 & \textbf{47.0} & \textbf{58.3} & \textbf{21.3} \\
+2024 & 31.6 & 38.0 & --- \\
+2025 & 11.6 & 29.5 & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\dataneeded{Annual HCl seizure data for 2018, 2019, 2021, 2022 to complete the table and compute the time-series correlation between wet-season premium and seizures.}
+
+\subsection{The recession natural experiment}
+
+The 2024--2025 macroeconomic crisis provides exogenous variation: the dollar shortage disrupted precursor chemical imports (sulfuric acid, acetone, gasoline). The wet-season NO$_2$ premium collapsed from 47\% (2023) to 12\% (2025). Nightlights in Chapare fell 7\% peak-to-trough, more than the non-coca decline of 4\%. The cocaine economy is procyclical with respect to dollar availability, not countercyclical as a recession-buffer hypothesis would predict.
+
+\subsection{Welfare consequences: poverty and inequality}
+
+Adding unmeasured coca income to the DRF conditional distribution under calibrated parameters (60\% of households earn Bs 500/month from \textit{cato} farming, 5\% earn Bs 3,000 from lab work, 0.5\% earn Bs 20,000 from trafficking):
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+& Measured (DRF) & Adjusted & Change \\
+\midrule
+Mean welfare (Bs/month) & 1,840 & 2,390 & $+30\%$ \\
+Poverty rate (FGT0) & 0.32 & 0.16 & $-50\%$ \\
+Gini & 0.49 & 0.46 & $-5.9\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Gini \textit{decreases}---the sindicato effect. The cato system distributes coca income broadly: 60\% of households receive a roughly equal supplement that compresses the distribution from below. Trafficking concentration at the top partially offsets this, but the mass effect dominates. Measured inequality overstates true inequality in cooperatively organized illegal-crop economies.
+
+\tocomplete{Sensitivity analysis over participation rates (40--80\%), farm income (Bs 300--800), lab income (Bs 1,000--5,000). Report poverty and Gini bounds.}
+
+\dataneeded{DIGECO coca leaf price data (Bs/arroba) at the Sacaba and Villa F\'{a}tima markets, monthly, 2018--2025. Needed to calibrate the farm income parameter. Also: cato registry counts from the Vice Ministry of Coca to determine participation shares.}
+
+
+%===================================================================
+\section{Application 2: Autos Chutos (Unregistered Vehicles)}
+\label{sec:chutos}
+%===================================================================
+
+\subsection{The weekly decomposition}
+
+Traffic-generated NO$_2$ follows a weekday/weekend cycle driven by commuting and commercial transport. Goldberg et al.\ (2021) demonstrate that TROPOMI detects this weekly cycle in US cities. The identification for \textit{autos chutos}:
+
+\begin{equation}
+\Delta_j^{\text{weekly}} = \overline{\text{NO}_2^{\text{weekday}}}_j - \overline{\text{NO}_2^{\text{weekend}}}_j
+\end{equation}
+
+The weekday excess $\Delta_j$ should be predictable from the registered vehicle fleet $V_j^{\text{reg}}$:
+\begin{equation}
+\Delta_j = \alpha + \beta V_j^{\text{reg}} + \gamma \mathbf{Z}_j + \varepsilon_j
+\end{equation}
+where $\mathbf{Z}_j$ are controls (population, urbanization, road density). The residual $\hat{\varepsilon}_j > 0$ indicates more traffic NO$_2$ than the registered fleet generates. The implied unregistered fleet is:
+\begin{equation}
+\hat{V}_j^{\text{chuto}} = \hat{\varepsilon}_j / \hat{\beta}
+\end{equation}
+
+This produces a municipal-level estimate of the chuto fleet---something that currently exists only as a national aggregate guess.
+
+\dataneeded{This entire section requires data not yet in the panel:
+\begin{enumerate}
+\item Daily TROPOMI NO$_2$ with day-of-week tags (not monthly aggregates). Re-extract from GEE preserving the acquisition date.
+\item Municipal-level registered vehicle counts from RUAT/ATT. By vehicle type if possible (motorcycles, cars, trucks, buses).
+\item Any existing estimates of chuto fleet size (national or departmental) for calibration: Vice Ministry of Transport, Aduana Nacional, media reports.
+\end{enumerate}
+The weekly decomposition is feasible with the daily TROPOMI data but has not been computed.}
+
+\subsection{Expected spatial pattern}
+
+Chutos enter Bolivia through three principal corridors: Desaguadero (Peru), Pisiga/Tambo Quemado (Chile), and Puerto Su\'{a}rez/Quijarro (Brazil). They concentrate in departments with weak enforcement and in peri-urban areas where demand for cheap transport is highest. The NO$_2$ weekly excess should be highest in municipalities along these corridors and in secondary cities (Oruro, Potos\'{i}, El Alto) where the chuto share of the fleet is reportedly highest.
+
+\tocomplete{Once daily NO$_2$ and vehicle registration data are available, replicate the prediction-residual approach from Section~\ref{sec:coca} with the weekly decomposition replacing the seasonal decomposition. Produce a municipal map of estimated chuto fleet size.}
+
+
+%===================================================================
+\section{Application 3: Illegal Mining}
+\label{sec:mining}
+%===================================================================
+
+\subsection{The spatial fingerprint}
+
+Illegal gold mining in Bolivia concentrates along the Tipuani-Mapiri-Guanay river system in La Paz and increasingly in the Beni lowlands. The satellite signatures are multi-modal:
+
+\textbf{Vegetation loss.} Alluvial mining destroys riparian forest, producing anomalous NDVI decline along river channels visible in Sentinel-2 time series. Asner et al.\ (2013) demonstrated this for Madre de Dios, Peru.
+
+\textbf{Sediment plumes.} Turbidity in rivers downstream of mining operations, detectable in Sentinel-2 water indices (NDWI, turbidity index).
+
+\textbf{Combustion.} Diesel-powered dredges and pumps generate NO$_2$ in locations where no formal industry exists. The spatial pattern is distinctive: NO$_2$ plumes along remote river corridors rather than at settled locations.
+
+\textbf{Mercury.} Amalgamation fires produce CO detectable in TROPOMI's CO product. The NO$_2$/CO ratio distinguishes mining combustion (high CO from mercury burning at lower temperatures) from lab combustion (high NO$_2$ from diesel generators at higher temperatures).
+
+\dataneeded{
+\begin{enumerate}
+\item Sentinel-2 NDVI at 10m along Tipuani-Mapiri-Guanay rivers, 2016--2025. Pixel-level time series, not municipal means.
+\item Sentinel-2 water quality indices (NDWI, turbidity) for the same corridors.
+\item TROPOMI CO product (monthly municipal means) to compute NO$_2$/CO ratios.
+\item AJAM mining concession shapefile (legal vs.\ illegal mining areas).
+\item COMIBOL and cooperative mining production data for gold (ounces by municipality or cooperative).
+\end{enumerate}}
+
+\subsection{Detection framework}
+
+The Bayesian framework extends directly. The prior for mining incorporates geology (alluvial gold-bearing formations), hydrology (proximity to rivers), and remoteness. The likelihood uses the NDVI anomaly, turbidity anomaly, and corridor NO$_2$ as signals. The posterior identifies locations with probable illegal mining activity.
+
+\tocomplete{The mining application is fully speculative at this stage. Implementation requires the Sentinel-2 pixel-level data and the mining concession shapefile. Teoponte (ranked 15th in the blind detection) and Guanay (ranked 25th) are candidate detections to investigate.}
+
+
+%===================================================================
+\section{Robustness}
+\label{sec:robustness}
+%===================================================================
+
+\subsection{Prior sensitivity}
+
+\tocomplete{Produce Table X showing posterior rankings under four priors (flat, ecological, news, census-anomaly). Report rank correlation (Spearman) across prior specifications. If Chimor\'{e} remains in the top 5\% under all priors, the result is prior-robust.}
+
+\subsection{Alternative shift parameter}
+
+\tocomplete{Report posteriors under $\delta \in \{1.0, 1.5, 2.0, 2.5\}\sigma_0$. The ranking should be stable; the levels will shift. Show that the Chapare--Yungas discrimination holds across all specifications.}
+
+\subsection{FIRMS fire control}
+
+\dataneeded{NASA FIRMS fire detections. Once incorporated, the seasonal decomposition becomes: dry-season NO$_2$ = predicted-from-fires + lab residual. The wet-season identification is unchanged (no fires). The fire-adjusted dry-season residual provides a second, independent estimate of year-round processing activity.}
+
+\subsection{Comparison with alternative estimation methods}
+
+\tocomplete{Compare satellite-implied unmeasured economy estimates with:
+\begin{enumerate}
+\item UNODC production estimates $\times$ source prices.
+\item IMF/Garc\'{i}a Linera 1.5--3\% of GDP estimate.
+\item Laserna (1995) historical estimates.
+\item Medina-Schneider MIMIC shadow economy estimate (63\% of GDP for Bolivia).
+\end{enumerate}
+Discuss which existing estimate the satellite evidence most closely supports.}
+
+
+%===================================================================
+\section{Discussion: What the Atmosphere Knows}
+\label{sec:discussion}
+%===================================================================
+
+\subsection{The general method}
+
+The paper demonstrates a three-step procedure for detecting and measuring unmeasured economies from satellite atmospheric data:
+
+\begin{enumerate}
+\item \textbf{Predict:} Estimate the census-observable $\rightarrow$ NO$_2$ relationship across all locations using machine learning. The prediction surface captures what ``normal'' economic activity looks like given a location's measured characteristics.
+
+\item \textbf{Detect:} Flag locations where observed NO$_2$ exceeds the census prediction. Embed the residuals in a Bayesian framework with geographic priors to compute posterior probabilities of unmeasured activity.
+
+\item \textbf{Decompose:} Use the temporal structure of NO$_2$---seasonal for agriculture-linked processing, weekly for vehicle-linked activity, spatial for extraction-linked activity---to attribute the unmeasured component to specific sectors.
+\end{enumerate}
+
+The procedure requires only two inputs: a census (or equivalent socioeconomic survey) and a satellite NO$_2$ product. Both are available globally. TROPOMI covers every country on Earth with daily revisit at 3.5$\times$5.5 km resolution. DHS, census, or LSMS-type surveys exist for most developing countries. The method is therefore immediately applicable to:
+
+\begin{itemize}
+\item Afghanistan's poppy zones (processing uses similar chemistry to coca).
+\item Peru's Madre de Dios illegal gold mining region.
+\item Colombia's coca departments (SIMCI data for validation).
+\item Myanmar's Shan State methamphetamine production.
+\item Any country with significant informal transport (chutos equivalent).
+\end{itemize}
+
+\subsection{What the method cannot do}
+
+The atmospheric signal measures production-side combustion, not consumption or welfare. Converting the NO$_2$ residual to a dollar estimate of the unmeasured economy requires external calibration---either an engineered emission-to-production function (diesel consumption per lab $\rightarrow$ expected NO$_2$) or a time-series calibration against independently estimated production volumes. The method detects and locates, but the sizing exercise depends on assumptions outside the satellite data.
+
+The method also cannot identify individual actors or households. It operates at the municipal level (constrained by TROPOMI resolution). Within a municipality flagged for unmeasured activity, the distribution of illegal income across households---who are the farmers, who are the lab operators, who are the bosses---requires complementary data.
+
+
+%===================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%===================================================================
+
+Statistical systems measure what touches regulated infrastructure. The atmosphere measures what combusts. The gap between the two is the unmeasured economy. This paper shows that the gap is detectable, spatially resolvable, temporally traceable, and sectorally decomposable using freely available satellite data and standard Bayesian machinery.
+
+Applied to Bolivia, the method recovers a known illegal economy (coca/cocaine in the Chapare), correctly rejects a known legal economy (traditional coca in the Yungas), identifies new anomalies along trafficking and mining corridors, and quantifies the welfare consequences of census blindness: poverty overstated by half, inequality overstated by 5--6 Gini points. The 2025 macroeconomic crisis hit a population whose baseline welfare was never correctly measured, calibrated through a social protection system that cannot see the dominant income source.
+
+The satellites see what the census cannot. The atmosphere knows what the institutions will not measure. The contribution of this paper is to make that knowledge systematic.
+
+
+\end{document}
